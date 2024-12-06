@@ -1,0 +1,432 @@
+/* Setup */
+body {
+    font-family: "Cabin", sans-serif;
+    line-height: 2;
+    color: #727272;
+}
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+    font-weight: 600;
+}
+
+a {
+    text-decoration: none;
+    color: #4e57d4;
+    transition: all 0.5s ease;
+}
+
+a:hover {
+    color: #6d74d4;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* section间隔 */
+.section-padding {
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+/* Global setup */
+
+/* js */
+
+/* 淡入淡出效果 */
+.fade-in-out {
+    opacity: 0.3;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.fade-in-out.show {
+    opacity: 1
+}
+
+/* Navigation */
+.navbar {
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-nav .nav-link {
+    font-weight: 500;
+    color: #212529;
+}
+
+.navbar-nav .nav-link.active {
+    text-decoration: underline;
+	text-underline-offset: 5px;
+}
+
+.navbar-brand {
+    font-size: 50px;
+	color: #000;
+	text-decoration: none;
+	font-weight: 800;
+	font-family: "Caveat", cursive;
+}
+
+/* Footer */
+.social-nav {
+    display: flex;
+    justify-content: center;
+    width: auto;
+}
+
+.social-nav a {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    font-size: 20px;
+    color: #000;
+    text-decoration: none;
+}
+
+.social-nav a:hover {
+    color: #6486F4;
+}
+
+footer p {
+    display: flex;
+    font-size: 14px;
+    color: #3f3f3f;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ----------------- Home Page ------------------------ */
+
+#hero {
+    background: linear-gradient(rgba(0,0,0, 0.7), rgba(0,0,0, 0.7)), url(../images/cover.jpg);
+    background-position: center;
+    background-size: cover;
+}
+
+#video-placeholder {
+	position: relative;
+    right: 0;
+    bottom: 0;
+}
+
+#video-placeholder video {
+    display: flex;
+    align-content: center;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    /* border-radius: 30%; */
+}
+
+/* Tooltips */
+.yizhi {
+    text-decoration: none;
+    color: white;
+}
+
+.yizhi:hover {
+    text-decoration: none;
+    transition: all 0.7s ease;
+    color: #f5d97f;
+}
+
+
+/* Cards */
+.image-zoom {
+    position: relative;
+    overflow: hidden;
+}
+
+.image-zoom-wrapper {
+    overflow: hidden;
+    position: relative;
+}
+
+.image-zoom-wrapper img {
+    transition: all 0.5s ease;
+}
+
+.image-zoom:hover .image-zoom-wrapper img {
+    transform: scale(1.1);
+}
+
+/* ----------------------- Portfolio Page ----------------------- */
+
+.carousel {
+    width: 100%; /* define width */
+    margin: 1% auto 0 auto;
+}
+
+.portfolio .container .row .cards {
+    margin: 20px 0;
+}
+
+.line {
+    width: 300px;
+    height: 4px;
+    background-color: #4952d3;
+    margin: 16px auto 24px auto;
+    border-radius: 20%;
+}
+
+.img-fluid {
+    border-radius: 2%;
+}
+
+.col-md-10 {
+    margin: 0 auto;
+}
+
+/* Portfolio cards */
+.hover-content {
+    color: white;
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.5s ease, top 0.5s ease;
+}
+
+.portfolio-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+.portfolio-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0);
+    transition: 0.5s ease;
+    z-index: 1;
+}
+
+.portfolio-item:hover::before {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.portfolio-item:hover .hover-content {
+    opacity: 1;
+    top: 50%;
+    z-index: 2;
+}
+
+.hover-content a {
+    display: inline-block;
+	padding-top: 10px;
+	color: #fab854;
+	text-transform: uppercase;
+	font-weight: bold;
+    text-decoration: none;
+}
+
+/* --------------------- Resume Page ------------------------ */
+
+/* Section Title */
+.section-title {
+    margin-bottom: 60px;
+}
+
+.section-title p {
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ICONBOX */
+.iconbox {
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(94, 142, 248, 0.1);
+    color: rgb(71, 129, 255);
+    font-size: 34px;
+    flex: none;
+}
+
+.pfp img {
+    border-radius: 14px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.6s ease, box-shadow 0.6s ease; /* 过度 */
+}
+
+.pfp img:hover {
+    transform: scale(1.04);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.22);
+}
+
+.about-text {
+    margin: 5% 25% 50px 25%;
+    font-weight: 600px;
+    font-size: 20px;
+}
+
+.about-nav {
+    display: flex;
+    justify-content: center;
+}
+
+/* ------ Resume -------  */ 
+
+.section ul {
+    margin-bottom: 14px;
+}
+
+.section ul {
+    /* list-style-type: none; */
+    padding-left: 28px;
+}
+
+.section li {
+    margin-bottom: 10px;
+    margin-left: 10px;
+}
+
+.section li span {
+    font-weight: bold;
+}
+
+.section h6 {
+    margin-bottom: 16px;
+}
+
+.resume-container {
+    display: flex;
+}
+
+.resume-section {
+    margin-right: 80px; /* 调整间隔大小 */
+}
+
+.line2 {
+    width: 100%;
+    height: 2px;
+    background-color: #313131;
+    margin: 0 0 10px 0;
+}
+
+.skills div {
+    margin: 0 0 12px 28px;
+
+}
+
+/* ------------------------- Contact Page ----------------------------- */
+.line1 {
+    width: 400px;
+    height: 2px;
+    background-color: #313131;
+    margin: 0 0 10px 0;
+    margin: 12px auto 12px auto;
+    border-radius: 15%;
+}
+
+/* ------------------------- Blog Page ----------------------------- */
+.hover-effect {
+    transition: transform 0.4s ease, box-shadow 0.5s ease;
+}
+
+.hover-effect:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.blog-a {
+    text-decoration: none;
+}
+
+
+/* responsive design */
+.short-text {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .carousel-inner img {
+      height: 300px;
+    }
+
+    .resume-container {
+        display: block;
+    }
+
+    .pfp img {
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 576px) {
+    .carousel-inner img {
+        height: 250px;
+    }
+
+    .resume-container {
+        display: block;
+    }
+
+    .pfp img {
+        margin-bottom: 10px;
+    }
+
+
+}
+
+@media screen and (min-width: 576px) {
+	.row .col-md-6 .col-md-4 {
+		margin: 20px;
+	}
+
+	.row .col-md-4 {
+		margin: 20px 0 20px 0;
+	}
+
+	.row .col-md-6 .col-md-4 {
+		margin: 20px 0 20px 0;
+	}
+}
+
+@media (max-width: 1440px) and (min-width: 768px) {
+	.container .col-md-4 {
+		width: 50%;
+	}
+
+    .container .col-md-5 {
+		width: 50%;
+	}
+
+    .container .col-md-7 {
+		width: 50%;
+	}
+
+    .container .col-md-8 {
+		width: 50%;
+	}
+
+    .full-text {
+        display: none;
+    }
+    .short-text {
+        display: block;
+    }
+}
+
+@media screen and (max-width: 576px) {
+	.row .col-md-6 .col-md-4 {
+		margin: 10px;
+	}
+}
