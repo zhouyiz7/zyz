@@ -46,7 +46,7 @@ img {
 
 /* Navigation */
 .navbar {
-    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 5px 5px rgba(0, 0, 0, 0.05);
 }
 
 .navbar-nav .nav-link {
@@ -56,7 +56,7 @@ img {
 
 .navbar-nav .nav-link.active {
     text-decoration: underline;
-	text-underline-offset: 5px;
+	text-underline-offset: 3px;
 }
 
 .navbar-brand {
@@ -106,21 +106,6 @@ footer p {
     background-size: cover;
 }
 
-#video-placeholder {
-	position: relative;
-    right: 0;
-    bottom: 0;
-}
-
-#video-placeholder video {
-    display: flex;
-    align-content: center;
-    width: 100%;
-    height: auto;
-    margin: 0 auto;
-    /* border-radius: 30%; */
-}
-
 /* Tooltips */
 .yizhi {
     text-decoration: none;
@@ -133,99 +118,200 @@ footer p {
     color: #f5d97f;
 }
 
+/* ----------------------- Portfolio Page ----------------------- */
 
-/* Cards */
+.line {
+    width: 300px;
+    height: 4px;
+    background-color: #444446;
+    margin: 16px auto 16px auto;
+    border-radius: 20%;
+}
+
+.zuopin {
+    width: 500px !important;
+    height:300px;
+}
+
+
+.btn-outline-secondary.active {
+    background-color: #6c757d;
+    color: white;
+}
+
+/* Cards 图片选中放大*/
 .image-zoom {
     position: relative;
-    overflow: hidden;
+    overflow: visible;
+    margin-bottom: 80px;
 }
 
 .image-zoom-wrapper {
     overflow: hidden;
     position: relative;
+    border-radius: 8px;
+    width: 100%;
+    padding-top: 66.67%; /* 设置长宽比 3:2 */
 }
 
 .image-zoom-wrapper img {
-    transition: all 0.5s ease;
-}
-
-.image-zoom:hover .image-zoom-wrapper img {
-    transform: scale(1.1);
-}
-
-/* ----------------------- Portfolio Page ----------------------- */
-
-.carousel {
-    width: 100%; /* define width */
-    margin: 1% auto 0 auto;
-}
-
-.portfolio .container .row .cards {
-    margin: 20px 0;
-}
-
-.line {
-    width: 300px;
-    height: 4px;
-    background-color: #4952d3;
-    margin: 16px auto 24px auto;
-    border-radius: 20%;
-}
-
-.img-fluid {
-    border-radius: 2%;
-}
-
-.col-md-10 {
-    margin: 0 auto;
-}
-
-/* Portfolio cards */
-.hover-content {
-    color: white;
-    position: absolute;
-    top: 40%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    opacity: 0;
-    transition: opacity 0.5s ease, top 0.5s ease;
-}
-
-.portfolio-item {
-    position: relative;
-    overflow: hidden;
-    border-radius: 5px;
-}
-
-.portfolio-item::before {
-    content: '';
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 100%;
+    height: auto;
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0);
-    transition: 0.5s ease;
-    z-index: 1;
+    object-fit: cover; /* 保持图片比例并填充容器 */
+    transition: transform 0.3s ease;
 }
 
-.portfolio-item:hover::before {
-    background: rgba(0, 0, 0, 0.7);
+.image-zoom:hover .image-zoom-wrapper img {
+    transform: scale(1.05);
 }
 
-.portfolio-item:hover .hover-content {
-    opacity: 1;
-    top: 50%;
-    z-index: 2;
-}
-
-.hover-content a {
-    display: inline-block;
-	padding-top: 10px;
-	color: #fab854;
-	text-transform: uppercase;
-	font-weight: bold;
+.port_nav {
     text-decoration: none;
+}
+
+/* Portfolio cards */
+.portfolio-title {
+    position: absolute;      /* 绝对定位，相对于父元素 */
+    bottom: 0px;          /* 初始位置在图片下方70px */
+    left: 0;
+    width: 100%;
+    padding: 20px 25px;
+    background: #fff;
+    text-align: left;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);  /* 平滑过渡效果 */
+    z-index: 2;             /* 确保在图片上层 */
+    height: 80px;           /* 初始高度仅显示标题 */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding: 1.5rem;
+}
+
+.portfolio-title .description {
+    opacity: 0;             /* 初始状态完全透明 */
+    transform: translateY(15px);  /* 初始位置向下偏移15px */
+    visibility: hidden;     /* 完全隐藏 */
+    height: 0;             /* 初始高度为0 */
+    margin: 0;
+    padding: 0;
+    transition:            /* 设置多个过渡效果 */ 
+        opacity 0.3s ease,    /* 透明度变化时间0.3秒 */
+        transform 0.3s ease,  /* 位移变化时间0.3秒 */
+        visibility 0s linear 0.3s;  /* 可见性延迟0.3秒变化 */
+    color: #666;
+    line-height: 1.6;
+}
+
+/* 鼠标悬停时的效果 */
+.portfolio-item:hover .portfolio-title {
+    bottom: 0;            /* 移动到图片底部 */
+    height: 65%;          /* 展开高度为图片的70% */
+    background: #fff;     /* 保持白色背景 */
+}
+
+.portfolio-item:hover .portfolio-title .description {
+    opacity: 1;           /* 完全显示 */
+    transform: translateY(0);  /* 移回原位 */
+    visibility: visible;  /* 设为可见 */
+    height: auto;         /* 自适应高度 */
+    margin-top: 15px;     /* 添加上边距 */
+    transition:           /* hover时的过渡效果 */
+        opacity 0.4s ease,    /* 稍微延长显示时间 */
+        transform 0.4s ease,
+        visibility 0s linear 0.1s;  /* 立即改变可见性 */
+}
+
+.portfolio-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    margin-bottom: 80px;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    height: 100%;
+}
+
+.portfolio-item:hover {
+    transform: translateY(-5px);
+}
+
+.portfolio-item:hover .image-zoom-wrapper img {
+    transform: scale(1.1);
+}
+
+.image-wrapper {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.portfolio-item:hover .image-wrapper img {
+    transform: scale(1.1);
+}
+
+.content-wrapper {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 20px;
+    transform: translateY(calc(100% - 80px));
+    transition: transform 0.3s ease;
+}
+
+.portfolio-item:hover .content-wrapper {
+    transform: translateY(0);
+}
+
+.portfolio-title h5 {
+    margin: 0;
+    color: #333;
+    font-size: 1.2rem;
+}
+
+.category-tag {
+    display: inline-block;
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 5px;
+}
+
+.portfolio-description {
+    margin-top: 15px;
+}
+
+.portfolio-description p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.know-more {
+    color: #007bff !important;
+    margin-top: 10px !important;
+    font-weight: 500;
+}
+
+/* Remove default link styling */
+.portfolio-item a {
+    text-decoration: none;
+    color: inherit;
 }
 
 /* --------------------- Resume Page ------------------------ */
@@ -357,9 +443,6 @@ footer p {
 }
 
 @media (max-width: 768px) {
-    .carousel-inner img {
-      height: 300px;
-    }
 
     .resume-container {
         display: block;
@@ -368,12 +451,10 @@ footer p {
     .pfp img {
         margin-bottom: 10px;
     }
+
 }
 
 @media (max-width: 576px) {
-    .carousel-inner img {
-        height: 250px;
-    }
 
     .resume-container {
         display: block;
@@ -383,6 +464,9 @@ footer p {
         margin-bottom: 10px;
     }
 
+    .image-zoom {
+        margin-bottom: 65px;
+    }
 
 }
 
@@ -430,3 +514,4 @@ footer p {
 		margin: 10px;
 	}
 }
+

@@ -1,44 +1,22 @@
-document.addEventListener("DOMContentLoaded", function() {
-    document.body.classList.add('fade-in-out');
-    setTimeout(function() {
-        document.body.classList.add('show');
-    }, 10);
+//Filter 功能
+// Function to filter projects based on category
+function filterSelection(category) {
+    var elements = document.getElementsByClassName('filterDiv');
+    if (category == 'all') category = ''; // Show all if 'all' is selected
+    for (var i = 0; i < elements.length; i++) {
+        // Display elements that match the category, hide others
+        elements[i].style.display = elements[i].className.indexOf(category) > -1 ? 'block' : 'none';
+    }
+}
 
-    document.querySelectorAll('a').forEach(function(link) {
-        link.addEventListener('click', function(event) {
-            event.preventDefault();
-            const href = this.href;
-            document.body.classList.remove('show');
-            setTimeout(function() {
-                window.location.href = href;
-            }, 500);
+// Filter 选中反馈和默认效果
+document.addEventListener('DOMContentLoaded', function() {
+    const buttons = document.querySelectorAll('.filter-menu .btn');
+    
+    buttons.forEach(button => {
+        button.addEventListener('click', function() {
+            buttons.forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
         });
     });
-});
-
-// Fetch all the forms
-const forms = document.querySelectorAll('.needs-validation');
-
-Array.from(forms).forEach(form => {
-    form.addEventListener('submit', event => {
-        if (!form.checkValidity()) {
-            event.preventDefault();
-            event.stopPropagation();
-        }
-
-        form.classList.add('was-validated');
-    }, false);
-});
-
-document.getElementById('submitButton').addEventListener('click', function (event) {
-    event.preventDefault(); // prevent submission
-
-    var form = document.querySelector('.needs-validation');
-
-    if (form.checkValidity()) {
-        var myModal = new bootstrap.Modal(document.getElementById('exampleModal'));
-        myModal.show();
-    } else {
-        form.classList.add('was-validated');
-    }
 });

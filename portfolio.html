@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="css/css.css">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-<title>Yizhi - Portfolio</title>
+<title>Yizhi | Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&family=Londrina+Sketch&family=Pacifico&family=Varela+Round&display=swap" rel="stylesheet">
@@ -45,185 +45,157 @@
         </div>
     </nav>
 
-    <section id="video-placeholder">
-        <video autoplay muted loop>
-            <source src="videos/port.mp4" type="video/mp4">
-            Your browser does not support HTML5 video.
-        </video>
-    </section>   
-
-    <!-- 作品区域 portfolio-->
-    <!-- <div class="line"></div> -->
-    <section id="cards" class="py-3">
+        <!-- Portfolio Section -->
+    <section id="portfolio" class="py-5">
         <div class="container">
+
             <div class="row">
-                <div class="col-12 text-center">
-                    <h1 class="display-4 fw-semibold">Design Gallery</h1>
-                    <div class="line"></div>
-                    <p>Unity | Figma | Twine(HTML) | Physical Prototype | Processing | Demo </p>
+                <div class="col-4 mt-4 mb-4">
+                    <h1 class="display-4 fw-semibold mt-4">My Work</h1>
+                    <h6>Explore my latest works and creative endeavors</h6>
                 </div>
             </div>
 
-            <div class="row g-2">
+            <!-- Filter Menu -->
+            <div class="filter-menu mb-4">
+                <button class="btn btn-outline-secondary active" onclick="filterSelection('all')"> All</button>
+                <button class="btn btn-outline-secondary" onclick="filterSelection('game')"> Game Design</button>
+                <button class="btn btn-outline-secondary" onclick="filterSelection('uiux')"> UI/UX Design</button>
+                <button class="btn btn-outline-secondary" onclick="filterSelection('other')"> Other Work</button>
+            </div>
+            <div class="row">
 
-                <div class="col-md-4">
-                    <div class="portfolio-item image-zoom mt-4">
-                        <div class="image-zoom-wrapper">
-                            <img src="images/game5.png" alt="flappy cat">
+
+                <div class="col-md-4 filterDiv game">
+                    <a href="portfolio_work/work1.html" class="text-decoration-none">
+                        <div class="portfolio-item">
+                            <div class="image-zoom-wrapper">
+                                <img src="images/game1.png" alt="UTM Student Simulator">
+                            </div>
+                            <div class="portfolio-title">
+                                <h5>UTM Student Simulator</h5>
+                                <span class="category-tag">Game Design</span>
+                                <p class="description">A TEXT PLOT GAME written in Twine (HTML). 9 different endings; Multiple features and design such as Store, Lottery, Backpack, Attribute...</p>
+                                <p class="description">
+                                    Know More >
+                                </p>
+                            </div>
                         </div>
-                        <div class="hover-content">
-                            <h3>Flappy Cat</h3>
-                            <p class="full-text">A mini game written in Processing. Control the flying cat to cross obstacles and score as high as possible! This is a game that simulates Flappy Bird</p>
-                            <p class="short-text">A mini game written in Processing. Control the flying cat to cross obstacles and score as high as possible!</p>
-                            <a href="#">
-                                Know More<i class='bx bxs-chevron-right'></i>
-                            </a>
-                        </div>
-                    </div>
+                    </a>
                 </div>
 
-                <div class="col-md-4">
-                    <div class="portfolio-item image-zoom mt-3">
-                        <div class="image-zoom-wrapper">
-                            <img src="images/discord.png" alt="discord bot">
+                <div class="col-md-4 filterDiv game">
+                    <a href="portfolio_work/work1.html" class="text-decoration-none">
+                        <div class="portfolio-item">
+                            <div class="image-zoom-wrapper">
+                                <img src="images/game2.png" alt="Dragon Legend">
+                            </div>
+                            <div class="portfolio-title">
+                                <h5>Dragon Legend</h5>
+                                <span class="category-tag">Game Design</span>
+                                <p class="description">A text adventure game made with Twine. Shop System, Combat System, Inventory, Backpack, Equipment, Map... Multiple endings</p>
+                                <p class="description">
+                                    Know More >
+                                </p>
+                            </div>
                         </div>
-                        <div class="hover-content">
-                            <h3>DISCORD BOT</h3>
-                            <p class="full-text">A Discord bot that can interact with user according to user commands such as playing music, finger-guessing game, telling jokes, quoting famous quotes, etc. Written in Python</p>
-                            <p class="short-text">A Discord bot that can interact with user according to user commands</p>
-                            <a href="#">
-                                Know More<i class='bx bxs-chevron-right'></i>
-                            </a>
-                        </div>
-                    </div>
+                    </a>
                 </div>
 
-                <div class="col-md-4">
-                    <div class="portfolio-item image-zoom">
-                        <div class="image-zoom-wrapper">
-                            <img src="images/game1.png" alt="twine game - utm student simulator">
+                <div class="col-md-4 filterDiv game">
+                    <a href="portfolio_work/work1.html" class="text-decoration-none">
+                        <div class="portfolio-item">
+                            <div class="image-zoom-wrapper">
+                                <img src="images/game3.jpg" alt="flappy cat">
+                            </div>
+                            <div class="portfolio-title">
+                                <h5>Physical Board Game</h5>
+                                <span class="category-tag">Game Design</span>
+                                <p class="description">Multiple gameplay, 20-40 min play time, 2-4 players, use dice to explore your road, find treasures.</p>
+                                <p class="description">
+                                    Know More >
+                                </p>
+                            </div>
                         </div>
-                        <div class="hover-content">
-                            <h3>UTM STUDENT SIMULATOR</h3>
-                            <p class="full-text">A TEXT PLOT GAME written in Twine (HTML). 9 different endings; Multiple features such as Store, Lottery, Backpack, Attribute...</p>
-                            <p class="short-text">A TEXT PLOT GAME written in Twine (HTML). University student Simulator, 9 different endings!</p>
-                            <a href="#">
-                                Know More<i class='bx bxs-chevron-right'></i>
-                            </a>
-                        </div>
-                    </div>
+                    </a>
                 </div>
 
-                <div class="col-md-5">
-                    <div class="portfolio-item image-zoom">
-                        <div class="image-zoom-wrapper">
-                            <img src="images/game2.png" alt="twine game - text adventure game - Dragon Legend">
+                <div class="col-md-4 filterDiv uiux">
+                    <a href="portfolio_work/work1.html" class="text-decoration-none">
+                        <div class="portfolio-item">
+                            <div class="image-zoom-wrapper">
+                                <img src="images/utmid.png" alt="utm important dates">
+                            </div>
+                            <div class="portfolio-title">
+                                <h5>UTMID Revised Proposal</h5>
+                                <span class="category-tag">UI/UX Design</span>
+                                <p class="description">Create a high-fidelity prototype with two versions. Conduct A\B testing with 10+ users to gather data and feedback. Visualize the data and use insights to make improvements.</p>
+                                <p class="description">
+                                    Know More >
+                                </p>
+                            </div>
                         </div>
-                        <div class="hover-content">
-                            <h3>Dragon Legend</h3>
-                            <p class="full-text">A text adventure game made with Twine. Shop System, Combat System, Inventory, Backpack, Equipment, Map... Multiple endings</p>
-                            <p class="short-text">A text adventure game made with Twine.</p>
-                            <a href="#">
-                                Know More<i class='bx bxs-chevron-right'></i>
-                            </a>
-                        </div>
-                    </div>
+                    </a>
                 </div>
 
-                <div class="col-md-7">
-                    <div class="portfolio-item image-zoom">
-                        <div class="image-zoom-wrapper">
-                            <img src="images/game3.jpg" alt="Board Game">
+                <div class="col-md-4 filterDiv uiux">
+                    <a href="portfolio_work/work1.html" class="text-decoration-none">
+                        <div class="portfolio-item">
+                            <div class="image-zoom-wrapper">
+                                <img src="images/simpleprototype.png" alt="478A1">
+                            </div>
+                            <div class="portfolio-title">
+                                <h5>GameHub Simple Prototype</h5>
+                                <span class="category-tag">UI/UX Design</span>
+                                <p class="description">Create a high-fidelity prototype with two versions. Conduct A\B testing with 10+ users to gather data and feedback. Visualize the data and use insights to make improvements.</p>
+                                <p class="description">
+                                    Know More >
+                                </p>
+                            </div>
                         </div>
-                        <div class="hover-content">
-                            <h3>Board Game</h3>
-                            <p class="full-text">Board Game - DI-CELAYER. 30-40 min play time. Dice Rolling, Push Your Luck...</p>
-                            <p class="short-text">30-40 min play time. Dice Rolling, Push Your Luck...</p>
-                            <a href="#">
-                                Know More<i class='bx bxs-chevron-right'></i>
-                            </a>
-                        </div>
-                    </div>
+                    </a>
                 </div>
 
-
-                <div class="col-md-8">
-                    <div class="portfolio-item image-zoom">
-                        <div class="image-zoom-wrapper">
-                            <img src="images/game6.png" alt="Unity game - Survior - Rogue-like">
+                <div class="col-md-4 filterDiv game">
+                    <a href="portfolio_work/work1.html" class="text-decoration-none">
+                        <div class="portfolio-item">
+                            <div class="image-zoom-wrapper">
+                                <img src="images/game5.png" alt="flappy cat">
+                            </div>
+                            <div class="portfolio-title">
+                                <h5>Flappy Cat</h5>
+                                <span class="category-tag">Game Design</span>
+                                <p class="description">A mini game written in Processing. Control the flying cat to cross obstacles and score as high as possible!</p>
+                                <p class="description">
+                                    Know More >
+                                </p>
+                            </div>
                         </div>
-                        <div class="hover-content">
-                            <h3>Survivor</h3>
-                            <p class="full-text">Rogue-like game, made with Unity. My first Unity practice. Learned a lot Unity Knowledge from this demo. C# | Modules</p>
-                            <p class="short-text">Rogue-like game, made with Unity.</p>
-                            <a href="#">
-                                Know More<i class='bx bxs-chevron-right'></i>
-                            </a>
-                        </div>
-                    </div>
+                    </a>
                 </div>
 
-                <!-- Music Visualization -->
-                <div class="col-md-4">
-                    <div class="portfolio-item image-zoom mt-2">
-                        <div class="image-zoom-wrapper">
-                            <img src="images/game7.png" alt="Processing - Music Visualization">
+                <div class="col-md-4 filterDiv other">
+                    <a href="portfolio_work/work1.html" class="text-decoration-none">
+                        <div class="portfolio-item">
+                            <div class="image-zoom-wrapper">
+                                <img src="images/game7.png" alt="music visualizations">
+                            </div>
+                            <div class="portfolio-title">
+                                <h5>Music Visualization</h5>
+                                <span class="category-tag">Game Design</span>
+                                <p class="description">An audiovisual instrument written in Processing. Experience music visualizations, Create your own compositions with drum machines and keyboards</p>
+                                <p class="description">
+                                    Know More >
+                                </p>
+                            </div>
                         </div>
-                        <div class="hover-content">
-                            <h3>Music Visualization</h3>
-                            <p class="full-text">An audiovisual instrument written in Processing. Users can not only experience music visualizations, but also create their own compositions with drum machines and keyboards</p>
-                            <p class="short-text">An audiovisual instrument written in Processing.</p>
-                            <a href="#">
-                                Know More<i class='bx bxs-chevron-right'></i>
-                            </a>
-                        </div>
-                    </div>
+                    </a>
                 </div>
+
 
             </div>
         </div>
     </section>
-
-    <div class="container">
-        <div class="row">
-            <div class="col-12 text-center">
-                <h1 class="display-4 fw-semibold"></h1>
-                <div class="line1"></div>
-            </div>
-        </div>
-
-        <!-- Carousel -->
-        <div id="carouselExampleCaptions" class="carousel slide custom-size" data-bs-ride="carousel"> <!-- data-bs-ride="false" -->
-            <div class="carousel-indicators">
-            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
-            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
-            <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="3" aria-label="Slide 4"></button>
-            </div>
-            <div class="carousel-inner" >
-            <div class="carousel-item active" data-bs-interval="4000">
-                <img src="images/c1.png" class="d-block w-100 custom-size" alt="Twine Games">
-            </div>
-            <div class="carousel-item" data-bs-interval="4000">
-                <img src="images/c3.png" class="d-block w-100" alt="Board Game overview">
-            </div>
-            <div class="carousel-item" data-bs-interval="4000">
-                <img src="images/game6.png" class="d-block w-100" alt="Unity Game">
-            </div>
-            <div class="carousel-item" data-bs-interval="4000">
-                <img src="images/game7.png" class="d-block w-100" alt="Music Visualization">
-            </div>
-            </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Next</span>
-            </button>
-        </div> 
-    </div>
 
     <!-- Footer -->
     <footer>
